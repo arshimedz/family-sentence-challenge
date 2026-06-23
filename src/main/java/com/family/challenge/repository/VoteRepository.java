@@ -12,4 +12,6 @@ public interface VoteRepository extends JpaRepository<Vote, Long> {
     void deleteByAnswerId(Long answerId);
 
     void deleteByAnswer_Prompt_Id(Long promptId);
+
+    void deleteByUserId(Long userId);
 }
