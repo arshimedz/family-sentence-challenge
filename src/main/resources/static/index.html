@@ -191,6 +191,8 @@
   .btn-coral{ background:var(--coral); color:white; }
   .btn-coral:hover{ background:var(--coral-dark); }
   .btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid #D8D2BD; }
+  .btn-danger{ background:#E04F42; color:white; font-size:12px; padding:6px 12px; }
+  .btn-danger:hover{ background:#c0392b; }
   .btn-block{ width:100%; margin-top:18px; }
   .btn:disabled{ opacity:0.5; cursor:not-allowed; }
 
@@ -394,6 +396,92 @@
     box-shadow:var(--shadow);
     z-index:50;
   }
+
+  /* ---------- Admin ---------- */
+  .admin-link-wrap{
+    text-align:center;
+    margin-top:14px;
+  }
+  .admin-link{
+    font-size:12px;
+    color:var(--ink-muted);
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    font-family:inherit;
+  }
+  .admin-link:hover{ color:var(--ink); }
+
+  .admin-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:24px;
+  }
+  .admin-badge{
+    background:var(--coral);
+    color:white;
+    font-size:11px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    letter-spacing:0.06em;
+  }
+
+  .admin-section{
+    background:var(--paper);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:20px;
+    margin-bottom:24px;
+  }
+  .admin-section h3{
+    margin:0 0 16px;
+    font-size:17px;
+    border-bottom:2px solid var(--cream);
+    padding-bottom:10px;
+  }
+
+  .admin-prompt-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid #EFE9D8;
+  }
+  .admin-prompt-row:last-child{ border-bottom:none; }
+  .admin-prompt-row .q{ font-size:14px; font-weight:600; flex:1; }
+  .admin-prompt-row .meta{ font-size:12px; color:var(--ink-muted); }
+
+  .admin-answer-row{
+    padding:10px 0;
+    border-bottom:1px solid #EFE9D8;
+  }
+  .admin-answer-row:last-child{ border-bottom:none; }
+  .admin-answer-row .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .admin-answer-row .text{ font-size:14px; flex:1; }
+  .admin-answer-row .by{ font-size:12px; color:var(--ink-muted); margin-top:3px; }
+
+  .expand-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:12px;
+    color:var(--ink-muted);
+    font-family:inherit;
+    padding:4px 0;
+    text-decoration:underline;
+  }
+  .expand-btn:hover{ color:var(--ink); }
+
+  .sub-answers{ margin-top:10px; padding-left:12px; border-left:3px solid var(--cream); }
 </style>
 </head>
 <body>
@@ -430,6 +518,10 @@
         <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Log in</button>
       </form>
       <div class="error-msg hidden" id="authError"></div>
+
+      <div class="admin-link-wrap">
+        <button class="admin-link" id="goAdminBtn">Admin panel</button>
+      </div>
     </div>
   </div>
 
@@ -437,7 +529,7 @@
   <div id="lobbyScreen" class="hidden">
     <div class="new-round">
       <h2 class="section-title">Start a new round</h2>
-      <p class="section-sub">In this simple MVP, any player can add a prompt — there's no separate admin login.</p>
+      <p class="section-sub">Any player can add a prompt.</p>
       <div class="new-round-row">
         <input type="text" id="newPromptInput" placeholder="e.g. The funniest family member is ______" />
         <button class="btn btn-primary" id="addPromptBtn">Add</button>
@@ -477,16 +569,60 @@
     <div id="resultsWrap" class="hidden"></div>
   </div>
 
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="adminLoginScreen" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="ribbon" style="background:var(--ink);">ADMIN</div>
+      <h1>Admin Panel</h1>
+      <p class="sub">Only the admin can access this area.</p>
+
+      <form id="adminLoginForm">
+        <label for="adminUsername">Username</label>
+        <input type="text" id="adminUsername" required />
+
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" required />
+
+        <button type="submit" class="btn btn-primary btn-block" id="adminLoginBtn">Enter Admin</button>
+      </form>
+      <div class="error-msg hidden" id="adminLoginError"></div>
+      <div class="admin-link-wrap">
+        <button class="admin-link" id="backToGameBtn">Back to game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminScreen" class="hidden">
+    <div class="admin-header">
+      <div>
+        <h2 class="section-title" style="margin:0;">Admin Panel</h2>
+        <p class="section-sub" style="margin:4px 0 0;">Manage prompts and answers</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="admin-badge">ADMIN</span>
+        <button class="btn btn-ghost" id="adminLogoutBtn" style="font-size:13px;padding:8px 14px;">Exit</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h3>All Prompts</h3>
+      <div id="adminPromptsList"><p class="section-sub">Loading...</p></div>
+    </div>
+  </div>
+
 </main>
 
 <div class="toast hidden" id="toast"></div>
 
 <script>
-  // ---------- State (kept in memory only; no browser storage) ----------
-  let currentUser = null;       // { id, username }
-  let authMode = 'login';       // 'login' | 'register'
-  let currentPrompt = null;     // { id, question, ... }
-  let myAnswerForPrompt = null; // the AnswerResponse the current user submitted, if any
+  let currentUser = null;
+  let authMode = 'login';
+  let currentPrompt = null;
+  let myAnswerForPrompt = null;
+  let adminUser = null;
+
+  const ADMIN_USERNAME = 'arshimedzgoat';
 
   const api = (path) => '/api' + path;
 
@@ -556,6 +692,165 @@
     document.getElementById('authScreen').classList.remove('hidden');
     document.getElementById('authForm').reset();
   });
+
+  // ---------- Admin link on login page ----------
+  document.getElementById('goAdminBtn').addEventListener('click', () => {
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('adminLoginScreen').classList.remove('hidden');
+    document.getElementById('adminLoginForm').reset();
+    setError('adminLoginError', null);
+  });
+
+  document.getElementById('backToGameBtn').addEventListener('click', () => {
+    document.getElementById('adminLoginScreen').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+  });
+
+  // ---------- Admin login ----------
+  document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setError('adminLoginError', null);
+    const username = document.getElementById('adminUsername').value.trim();
+    const password = document.getElementById('adminPassword').value;
+    if (username !== ADMIN_USERNAME){
+      setError('adminLoginError', 'Access denied. Not an admin account.');
+      return;
+    }
+    const btn = document.getElementById('adminLoginBtn');
+    btn.disabled = true;
+    try{
+      const user = await callApi('/users/login', 'POST', { username, password });
+      adminUser = user;
+      document.getElementById('adminLoginScreen').classList.add('hidden');
+      document.getElementById('adminScreen').classList.remove('hidden');
+      loadAdminData();
+    }catch(err){
+      setError('adminLoginError', err.message);
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+    adminUser = null;
+    document.getElementById('adminScreen').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+  });
+
+  // ---------- Admin data ----------
+  async function loadAdminData(){
+    const list = document.getElementById('adminPromptsList');
+    list.innerHTML = '<p class="section-sub">Loading...</p>';
+    try{
+      const prompts = await callApi('/prompts', 'GET');
+      if (prompts.length === 0){
+        list.innerHTML = '<div class="empty-state">No prompts yet.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      for (const p of prompts){
+        const answers = await callApi(`/prompts/${p.id}/answers`, 'GET');
+        const row = document.createElement('div');
+        row.className = 'admin-prompt-row';
+        row.style.flexWrap = 'wrap';
+
+        const left = document.createElement('div');
+        left.style.flex = '1';
+        left.innerHTML = `
+          <div class="q">${escapeHtml(p.question)}</div>
+          <div class="meta">${answers.length} answer${answers.length===1?'':'s'} &middot; Added ${new Date(p.createdAt).toLocaleDateString()}</div>
+        `;
+
+        const rightWrap = document.createElement('div');
+        rightWrap.style.display = 'flex';
+        rightWrap.style.gap = '8px';
+        rightWrap.style.alignItems = 'center';
+
+        if (answers.length > 0){
+          const expandBtn = document.createElement('button');
+          expandBtn.className = 'expand-btn';
+          expandBtn.textContent = 'Show answers';
+          const subAnswers = document.createElement('div');
+          subAnswers.className = 'sub-answers hidden';
+          subAnswers.style.width = '100%';
+
+          answers.forEach(a => {
+            const aRow = document.createElement('div');
+            aRow.className = 'admin-answer-row';
+            aRow.innerHTML = `
+              <div class="top-row">
+                <div>
+                  <div class="text">${escapeHtml(a.text)}</div>
+                  <div class="by">by <b>${escapeHtml(a.username)}</b></div>
+                </div>
+                <button class="btn btn-danger" data-answer-id="${a.id}">Delete answer</button>
+              </div>
+            `;
+            aRow.querySelector('.btn-danger').addEventListener('click', async () => {
+              if (!confirm('Delete this answer and its votes?')) return;
+              try{
+                await fetch(`/api/answers/${a.id}?requestingUsername=${ADMIN_USERNAME}`, { method:'DELETE' });
+                showToast('Answer deleted');
+                loadAdminData();
+              }catch(err){
+                showToast('Failed to delete answer');
+              }
+            });
+            subAnswers.appendChild(aRow);
+          });
+
+          expandBtn.addEventListener('click', () => {
+            const isHidden = subAnswers.classList.contains('hidden');
+            subAnswers.classList.toggle('hidden', !isHidden);
+            expandBtn.textContent = isHidden ? 'Hide answers' : 'Show answers';
+          });
+
+          rightWrap.appendChild(expandBtn);
+          row.appendChild(left);
+          row.appendChild(rightWrap);
+
+          const delPromptBtn = document.createElement('button');
+          delPromptBtn.className = 'btn btn-danger';
+          delPromptBtn.textContent = 'Delete prompt';
+          delPromptBtn.addEventListener('click', async () => {
+            if (!confirm('Delete this prompt and ALL its answers and votes?')) return;
+            try{
+              await fetch(`/api/prompts/${p.id}?requestingUsername=${ADMIN_USERNAME}`, { method:'DELETE' });
+              showToast('Prompt deleted');
+              loadAdminData();
+            }catch(err){
+              showToast('Failed to delete prompt');
+            }
+          });
+          rightWrap.appendChild(delPromptBtn);
+
+          row.appendChild(document.createElement('div')).style.width='100%';
+          row.appendChild(subAnswers);
+        } else {
+          const delPromptBtn = document.createElement('button');
+          delPromptBtn.className = 'btn btn-danger';
+          delPromptBtn.textContent = 'Delete prompt';
+          delPromptBtn.addEventListener('click', async () => {
+            if (!confirm('Delete this prompt?')) return;
+            try{
+              await fetch(`/api/prompts/${p.id}?requestingUsername=${ADMIN_USERNAME}`, { method:'DELETE' });
+              showToast('Prompt deleted');
+              loadAdminData();
+            }catch(err){
+              showToast('Failed to delete prompt');
+            }
+          });
+          rightWrap.appendChild(delPromptBtn);
+          row.appendChild(left);
+          row.appendChild(rightWrap);
+        }
+
+        list.appendChild(row);
+      }
+    }catch(err){
+      list.innerHTML = `<div class="error-msg">${escapeHtml(err.message)}</div>`;
+    }
+  }
 
   // ---------- Lobby ----------
   function enterLobby(){
@@ -638,7 +933,6 @@
       const answers = await callApi(`/prompts/${currentPrompt.id}/answers`, 'GET');
       myAnswerForPrompt = answers.find(a => a.userId === currentUser.id) || null;
 
-      // Show/hide the answer form depending on whether the user already answered.
       const form = document.getElementById('answerForm');
       if (myAnswerForPrompt){
         form.classList.add('hidden');

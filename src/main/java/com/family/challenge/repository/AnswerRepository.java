@@ -10,4 +10,6 @@ public interface AnswerRepository extends JpaRepository<Answer, Long> {
     List<Answer> findByPromptId(Long promptId);
 
     boolean existsByUserIdAndPromptId(Long userId, Long promptId);
+
+    void deleteByPromptId(Long promptId);
 }
