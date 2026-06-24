@@ -22,7 +22,6 @@
   body.ar h1,body.ar h2,body.ar h3,body.ar .brand,body.ar .btn,body.ar .tab,body.ar .rank-label{ font-family:'Cairo',sans-serif; }
   @media(prefers-reduced-motion:reduce){*{animation-duration:0.001s!important;transition-duration:0.001s!important;}}
 
-  /* Header */
   header{ background:var(--ink); color:var(--cream); padding:22px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:6px solid var(--marigold); }
   .brand{ font-size:24px; font-weight:700; display:flex; align-items:center; gap:8px; }
   .brand .dot{ color:var(--coral); }
@@ -37,7 +36,6 @@
   main{ max-width:760px; margin:0 auto; padding:32px 20px 80px; }
   .hidden{ display:none!important; }
 
-  /* Auth */
   .auth-wrap{ display:flex; justify-content:center; padding-top:24px; }
   .auth-card{ background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); width:100%; max-width:380px; padding:28px 26px 26px; position:relative; border:2px dashed #E6DFC9; }
   .ribbon{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--coral); color:white; font-size:12px; font-weight:700; letter-spacing:0.06em; padding:5px 14px; border-radius:999px; box-shadow:0 4px 10px -4px rgba(0,0,0,0.4); }
@@ -51,7 +49,6 @@
   input:focus,textarea:focus{ outline:2px solid var(--marigold); outline-offset:1px; }
   textarea{ resize:vertical; min-height:64px; }
 
-  /* Buttons */
   .btn{ border:none; border-radius:10px; padding:11px 18px; font-size:15px; font-weight:700; cursor:pointer; transition:transform 0.1s ease; }
   .btn:active{ transform:translateY(1px); }
   .btn-primary{ background:var(--marigold); color:var(--ink); }
@@ -63,13 +60,13 @@
   .btn-danger:hover{ background:#c0392b; }
   .btn-block{ width:100%; margin-top:18px; }
   .btn:disabled{ opacity:0.5; cursor:not-allowed; }
+  .btn-sm{ font-size:12px; padding:6px 12px; }
 
   .error-msg{ background:#FDEAE7; color:var(--coral-dark); border:1px solid #F7C7C0; font-size:13px; padding:9px 12px; border-radius:8px; margin-top:14px; }
   .auth-bottom-links{ display:flex; justify-content:center; gap:18px; margin-top:14px; flex-wrap:wrap; }
   .auth-link{ font-size:12px; color:var(--ink-muted); text-decoration:underline; cursor:pointer; background:none; border:none; font-family:inherit; }
   .auth-link:hover{ color:var(--ink); }
 
-  /* Game */
   .section-title{ font-size:20px; margin:0 0 4px; }
   .section-sub{ color:var(--ink-muted); font-size:13px; margin:0 0 16px; }
   .new-round{ background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; margin-bottom:30px; }
@@ -87,18 +84,29 @@
   .question-card h2{ margin:0; font-size:21px; line-height:1.35; }
   .answer-form{ background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px; margin-bottom:24px; }
   .answers-list{ margin-bottom:28px; }
-  .answer-chip{ background:var(--paper); border-radius:12px; box-shadow:var(--shadow); padding:13px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+
+  .answer-chip{
+    background:var(--paper); border-radius:12px; box-shadow:var(--shadow);
+    padding:13px 16px; margin-bottom:10px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
   .answer-chip .text{ font-size:15px; }
   .answer-chip .by{ display:block; font-size:12px; color:var(--ink-muted); margin-top:3px; }
   .answer-chip .by b{ color:var(--ink); }
+  .answer-chip-left{ flex:1; cursor:pointer; }
+  .answer-chip-left:hover .text{ color:var(--coral); }
+  .voters-hint{ font-size:11px; color:var(--ink-muted); margin-top:4px; font-style:italic; }
+  .answer-chip-right{ display:flex; gap:8px; align-items:center; flex-shrink:0; }
+  .own-tag{ font-size:11px; color:var(--ink-muted); font-style:italic; padding:6px 4px; }
+
   .results-btn-wrap{ text-align:center; margin:18px 0 8px; }
 
-  /* Podium */
   .podium-wrap{ background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 20px 16px; }
   .podium-title{ text-align:center; margin:0 0 22px; font-size:19px; }
   .podium{ display:flex; align-items:flex-end; justify-content:center; gap:14px; min-height:200px; }
   .podium-slot{ width:110px; display:flex; flex-direction:column; align-items:center; }
-  .podium-card{ background:var(--cream); border-radius:10px; padding:8px 6px; width:100%; text-align:center; margin-bottom:8px; font-size:12px; }
+  .podium-card{ background:var(--cream); border-radius:10px; padding:8px 6px; width:100%; text-align:center; margin-bottom:8px; font-size:12px; cursor:pointer; }
+  .podium-card:hover{ background:#EFE9D8; }
   .podium-card .who{ font-weight:700; color:var(--ink); }
   .podium-card .ans{ color:var(--ink-muted); margin-top:2px; font-size:11.5px; line-height:1.3; }
   .podium-bar{ width:100%; border-radius:8px 8px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:8px; color:white; font-weight:700; transform:scaleY(0); transform-origin:bottom; animation:rise 0.5s ease forwards; }
@@ -110,22 +118,23 @@
   @keyframes rise{ to{ transform:scaleY(1); } }
   .order-1{ order:2; } .order-2{ order:1; } .order-3{ order:3; }
   .results-list-extra{ margin-top:18px; }
-  .extra-row{ display:flex; justify-content:space-between; font-size:13px; padding:8px 4px; border-top:1px solid #EFE9D8; }
+  .extra-row{ display:flex; justify-content:space-between; font-size:13px; padding:8px 4px; border-top:1px solid #EFE9D8; cursor:pointer; }
+  .extra-row:hover{ background:#FAF6EE; }
   .extra-row .place{ color:var(--ink-muted); width:28px; }
 
   .toast{ position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--cream); padding:10px 18px; border-radius:999px; font-size:13px; box-shadow:var(--shadow); z-index:50; }
 
   /* Admin */
-  .admin-link{ font-size:12px; color:var(--ink-muted); text-decoration:underline; cursor:pointer; background:none; border:none; font-family:inherit; }
-  .admin-link:hover{ color:var(--ink); }
+  .auth-link{ font-size:12px; color:var(--ink-muted); text-decoration:underline; cursor:pointer; background:none; border:none; font-family:inherit; }
+  .auth-link:hover{ color:var(--ink); }
   .admin-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
   .admin-badge{ background:var(--coral); color:white; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:0.06em; }
   .admin-section{ background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:24px; }
   .admin-section h3{ margin:0 0 16px; font-size:17px; border-bottom:2px solid var(--cream); padding-bottom:10px; }
   .admin-prompt-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #EFE9D8; flex-wrap:wrap; }
   .admin-prompt-row:last-child{ border-bottom:none; }
-  .admin-prompt-row .q{ font-size:14px; font-weight:600; flex:1; }
-  .admin-prompt-row .meta{ font-size:12px; color:var(--ink-muted); }
+  .admin-prompt-row .q{ font-size:14px; font-weight:600; }
+  .admin-prompt-row .meta{ font-size:12px; color:var(--ink-muted); margin-top:2px; }
   .admin-answer-row{ padding:10px 0; border-bottom:1px solid #EFE9D8; }
   .admin-answer-row:last-child{ border-bottom:none; }
   .admin-answer-row .top-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -140,7 +149,7 @@
   .user-row .uname{ font-size:14px; font-weight:600; }
   .user-row .uid{ font-size:12px; color:var(--ink-muted); }
 
-  /* How to Play Modal */
+  /* Modals */
   .modal-overlay{ position:fixed; inset:0; background:rgba(31,42,60,0.6); z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; }
   .modal-box{ background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); width:100%; max-width:480px; max-height:85vh; overflow-y:auto; padding:28px 26px 24px; position:relative; }
   .modal-close{ position:absolute; top:14px; right:14px; background:none; border:none; font-size:20px; cursor:pointer; color:var(--ink-muted); line-height:1; }
@@ -148,6 +157,8 @@
   .modal-close:hover{ color:var(--ink); }
   .modal-box h2{ margin:0 0 6px; font-size:20px; }
   .modal-box .modal-sub{ color:var(--ink-muted); font-size:13px; margin:0 0 20px; }
+
+  /* How to play */
   .how-step{ display:flex; gap:14px; margin-bottom:16px; align-items:flex-start; }
   .step-num{ background:var(--marigold); color:var(--ink); font-weight:800; font-size:15px; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:'Baloo 2',sans-serif; }
   body.ar .step-num{ font-family:'Cairo',sans-serif; }
@@ -162,6 +173,12 @@
   .rules-box .ex-title{ font-size:12px; font-weight:700; color:var(--marigold-dark); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
   body.ar .rules-box .ex-title{ text-transform:none; letter-spacing:0; }
   .rule-item{ font-size:13px; color:var(--ink-soft); padding:4px 0; line-height:1.5; }
+
+  /* Voters modal */
+  .voters-modal-box{ max-width:340px; }
+  .voters-modal-box h2{ font-size:17px; }
+  .voter-chip{ display:inline-block; background:var(--cream); border-radius:999px; padding:5px 14px; font-size:13px; font-weight:600; margin:4px; }
+  .no-voters{ color:var(--ink-muted); font-size:13px; font-style:italic; }
 </style>
 </head>
 <body>
@@ -179,7 +196,7 @@
 
 <main>
 
-  <!-- AUTH SCREEN -->
+  <!-- AUTH -->
   <div id="authScreen" class="auth-wrap">
     <div class="auth-card">
       <div class="ribbon" id="ribbonText">FAMILY GAME NIGHT</div>
@@ -204,13 +221,13 @@
     </div>
   </div>
 
-  <!-- GAME LOBBY -->
+  <!-- LOBBY -->
   <div id="lobbyScreen" class="hidden">
     <div class="new-round">
       <h2 class="section-title" id="newRoundTitle">Start a new round</h2>
       <p class="section-sub" id="newRoundSub">Any player can add a prompt.</p>
       <div class="new-round-row">
-        <input type="text" id="newPromptInput" placeholder="e.g. The funniest family member is ______" />
+        <input type="text" id="newPromptInput" />
         <button class="btn btn-primary" id="addPromptBtn">Add</button>
       </div>
       <div class="error-msg hidden" id="promptError"></div>
@@ -229,7 +246,7 @@
     </div>
     <div class="answer-form hidden" id="answerForm">
       <label for="answerInput" id="yourAnswerLabel">Your answer</label>
-      <textarea id="answerInput" placeholder="Type your answer..."></textarea>
+      <textarea id="answerInput"></textarea>
       <button class="btn btn-coral" id="submitAnswerBtn" style="margin-top:10px;">Submit answer</button>
       <div class="error-msg hidden" id="answerError"></div>
     </div>
@@ -289,7 +306,7 @@
 <!-- HOW TO PLAY MODAL -->
 <div class="modal-overlay hidden" id="howToPlayModal">
   <div class="modal-box">
-    <button class="modal-close" id="closeModal">&times;</button>
+    <button class="modal-close" id="closeHowToPlay">&times;</button>
     <h2 id="modalTitle">How to Play</h2>
     <p class="modal-sub" id="modalSub">Welcome to Elhaj Yousif House!</p>
     <div id="modalSteps"></div>
@@ -301,6 +318,16 @@
       <div class="ex-title" id="rulesTitle">Rules</div>
       <div id="rulesList"></div>
     </div>
+  </div>
+</div>
+
+<!-- VOTERS MODAL -->
+<div class="modal-overlay hidden" id="votersModal">
+  <div class="modal-box voters-modal-box">
+    <button class="modal-close" id="closeVoters">&times;</button>
+    <h2 id="votersModalTitle">Who voted for this?</h2>
+    <p class="modal-sub" id="votersAnswerText"></p>
+    <div id="votersList"></div>
   </div>
 </div>
 
@@ -329,10 +356,11 @@
       playBtn:'Play', backLabel:'back to rounds', roundLabel:'Round',
       yourAnswerLabel:'Your answer', answerPlaceholder:'Type your answer...',
       submitAnswer:'Submit answer', answersLabel:'Answers', voteBtn:'Vote',
+      ownAnswer:'Your answer', clickToSeeVoters:'Click to see who voted',
       viewResults:'View results', resultsTitle:'Results',
       noAnswers:'No answers to rank yet.', noRounds:'No rounds yet — add the first prompt above!',
       noAnswersYet:'No answers yet — be the first!', votes:'votes', vote:'vote',
-      adminRibbon:'ADMIN', adminLoginTitle:'Admin Panel', adminLoginSub:'Only the Arshed can access this area.',
+      adminRibbon:'ADMIN', adminLoginTitle:'Admin Panel', adminLoginSub:'Only the admin can access this area.',
       adminUsernameLabel:'Username', adminPasswordLabel:'Password', enterAdmin:'Enter Admin',
       backToGame:'Back to game', adminPanelTitle:'Admin Panel',
       adminPanelSub:'Manage prompts, answers and users',
@@ -342,21 +370,21 @@
       confirmDeletePrompt:'Delete this prompt and ALL its answers and votes?',
       confirmDeleteAnswer:'Delete this answer and its votes?',
       confirmDeleteUser:'Delete this user and all their answers and votes?',
-      noPrompts:'No prompts yet.', noUsers:'No users yet.', added:'Added',
+      noPrompts:'No prompts yet.', noUsers:'No users yet.', added:'Added', createdBy:'by',
       answers:'answers', answer:'answer',
       roundAdded:'Round added!', answerSubmitted:'Answer submitted!', voteCounted:'Vote counted!',
       promptDeleted:'Prompt deleted', answerDeleted:'Answer deleted', userDeleted:'User deleted',
       failDelete:'Failed to delete', typePrompt:'Type a prompt first.', writeAnswer:'Write an answer first.',
       accessDenied:'Access denied. Not an admin account.',
       loading:'Loading...', loadingRounds:'Loading rounds...', loadingAnswers:'Loading answers...', loadingResults:'Loading results...',
-      modalTitle:'How to Play',
-      modalSub:'Welcome to Elhaj Yousif House !',
+      votersTitle:'Who voted for this?', noVoters:'No votes yet.',
+      modalTitle:'How to Play', modalSub:'Welcome to Elhaj Yousif House — a fun family game!',
       steps:[
-        ['Register', 'Create an account with a username and password.'],
-        ['Join a round', 'Any player can add a funny prompt for everyone to answer.'],
-        ['Submit your answer', 'Write your own answer to the prompt. Only one answer per round.'],
-        ['Vote', 'Read everyone\'s answers and vote for your favorite. You can\'t vote for yourself.'],
-        ['See the results', 'A podium shows 1st, 2nd and 3rd place with vote counts.'],
+        ['Register','Create an account with a username and password.'],
+        ['Join a round','Any player can add a funny prompt for everyone to answer.'],
+        ['Submit your answer','Write your own answer to the prompt. Only one answer per round.'],
+        ['Vote','Read everyone\'s answers and vote for your favorite. You cannot vote for your own answer.'],
+        ['See the results','A podium shows 1st, 2nd and 3rd place with vote counts. Click any answer to see who voted for it.'],
       ],
       examplesTitle:'Example Rounds',
       examples:[
@@ -368,27 +396,30 @@
       rules:[
         'One answer per person per round',
         'One vote per person per round',
+        'You cannot vote for your own answer',
         'Answers are not anonymous — everyone sees who wrote what',
+        'Click any answer to see who voted for it',
       ],
     },
     ar: {
       appName:'بيت الحاج يوسف', langToggle:'English', ribbon:'ليلة العائلة',
-      authTitle:'انضم للجولة', authSub:'أجب على الأسئلة، صوّت للمفضل، وشوف منو بفوز.',
+      authTitle:'انضم للجولة', authSub:'أجب على الأسئلة، صوّت للمفضل، وشوف مين يفوز.',
       loginTab:'تسجيل الدخول', registerTab:'إنشاء حساب',
       labelUsername:'اسم المستخدم', labelPassword:'كلمة المرور',
       authSubmitLogin:'دخول', authSubmitRegister:'إنشاء حساب',
       howToPlay:'كيف تلعب', adminPanel:'لوحة الإدارة',
       playingAs:'تلعب كـ', logout:'خروج',
       newRoundTitle:'ابدأ جولة جديدة', newRoundSub:'أي لاعب يقدر يضيف سؤال.',
-      newPromptPlaceholder:'مثال : قروب لمتنا اتمسح فجأة. المشتبه به الأول هو ___',
+      newPromptPlaceholder:'مثال: جروب العيلة على واتساب انحذف فجأة. المشتبه به الأول هو ___',
       addBtn:'إضافة', roundsTitle:'الجولات', roundsSub:'اختار جولة للإجابة أو التصويت أو عرض النتائج.',
       playBtn:'العب', backLabel:'رجوع للجولات', roundLabel:'جولة',
       yourAnswerLabel:'إجابتك', answerPlaceholder:'اكتب إجابتك...',
       submitAnswer:'إرسال الإجابة', answersLabel:'الإجابات', voteBtn:'صوّت',
+      ownAnswer:'إجابتك', clickToSeeVoters:'اضغط لترى من صوّت',
       viewResults:'عرض النتائج', resultsTitle:'النتائج',
       noAnswers:'لا توجد إجابات للترتيب بعد.', noRounds:'لا توجد جولات بعد — أضف أول سؤال!',
       noAnswersYet:'لا توجد إجابات بعد — كن الأول!', votes:'أصوات', vote:'صوت',
-      adminRibbon:'إدارة', adminLoginTitle:'لوحة الإدارة', adminLoginSub:'أرشد بس بقدر يدخل هنا.',
+      adminRibbon:'إدارة', adminLoginTitle:'لوحة الإدارة', adminLoginSub:'فقط المدير يقدر يدخل هنا.',
       adminUsernameLabel:'اسم المستخدم', adminPasswordLabel:'كلمة المرور', enterAdmin:'دخول الإدارة',
       backToGame:'رجوع للعبة', adminPanelTitle:'لوحة الإدارة',
       adminPanelSub:'إدارة الأسئلة والإجابات والمستخدمين',
@@ -398,33 +429,35 @@
       confirmDeletePrompt:'تحذف هذا السؤال وكل إجاباته وأصواته؟',
       confirmDeleteAnswer:'تحذف هذه الإجابة وأصواتها؟',
       confirmDeleteUser:'تحذف هذا المستخدم وكل إجاباته وأصواته؟',
-      noPrompts:'لا توجد أسئلة بعد.', noUsers:'لا يوجد مستخدمون بعد.', added:'أُضيف',
+      noPrompts:'لا توجد أسئلة بعد.', noUsers:'لا يوجد مستخدمون بعد.', added:'أُضيف', createdBy:'بواسطة',
       answers:'إجابات', answer:'إجابة',
       roundAdded:'تمت إضافة الجولة!', answerSubmitted:'تم إرسال إجابتك!', voteCounted:'تم تسجيل صوتك!',
       promptDeleted:'تم حذف السؤال', answerDeleted:'تم حذف الإجابة', userDeleted:'تم حذف المستخدم',
       failDelete:'فشل الحذف', typePrompt:'اكتب سؤالاً أولاً.', writeAnswer:'اكتب إجابة أولاً.',
       accessDenied:'رفض الوصول. ليس حساب مدير.',
       loading:'جارٍ التحميل...', loadingRounds:'جارٍ تحميل الجولات...', loadingAnswers:'جارٍ تحميل الإجابات...', loadingResults:'جارٍ تحميل النتائج...',
-      modalTitle:'كيف تلعب',
-      modalSub:'أهلاً في بيت الحاج يوسف !',
+      votersTitle:'من صوّت لهذه الإجابة؟', noVoters:'لا أصوات بعد.',
+      modalTitle:'كيف تلعب', modalSub:'أهلاً في بيت الحاج يوسف — لعبة عيلة ممتعة!',
       steps:[
-        ['سجّل حساب', 'أنشئ حساب باسم مستخدم وكلمة مرور.'],
-        ['انضم لجولة', 'أي لاعب بقدر يضيف سؤال للكل.'],
-        ['اكتب إجابتك', 'اكتب إجابتك على السؤال. إجابة واحدة بس لكل جولة.'],
-        ['صوّت', 'اقرأ إجابات الكل وصوّت للبعجبك. ما بتقدر تصوّت لنفسك.'],
-        ['شوف النتائج', 'منصة تعرض الأول والثاني والثالث مع عدد الأصوات.'],
+        ['سجّل حساب','أنشئ حساباً باسم مستخدم وكلمة مرور.'],
+        ['انضم لجولة','أي لاعب يقدر يضيف سؤالاً مضحكاً للكل.'],
+        ['اكتب إجابتك','اكتب إجابتك على السؤال. إجابة واحدة بس لكل جولة.'],
+        ['صوّت','اقرأ إجابات الكل وصوّت للي أعجبك. ما تقدر تصوّت لإجابتك.'],
+        ['شوف النتائج','منصة تعرض الأول والثاني والثالث. اضغط على أي إجابة لترى من صوّت لها.'],
       ],
       examplesTitle:'أمثلة على الجولات',
       examples:[
-        'قروب لمتنا اتمسح فجأة. المشتبه به الأول هو ___',
-        'العرس كان ماش كويس لحدي ما حصل ___',
-        'لو العائلة عندها رئيس، أكيد ح يكون ___',
+        'جروب العيلة على واتساب انحذف فجأة. المشتبه به الأول هو ___',
+        'اللي دايمًا يتأخر على تجمعات العيلة هو ___',
+        'لو العيلة عندها رئيس، بالتأكيد يكون ___',
       ],
       rulesTitle:'القواعد',
       rules:[
-        'إجابة واحدة لكل زول في كل جولة',
-        'صوت واحد لكل زول في كل جولة',
-        'الإجابات مجهولة — أخد راحتك ماف زول بعرف كتبت شنو',
+        'إجابة واحدة لكل شخص في كل جولة',
+        'صوت واحد لكل شخص في كل جولة',
+        'ما تقدر تصوّت لإجابتك الخاصة',
+        'الإجابات مش مجهولة — الكل يشوف مين كتب إيش',
+        'اضغط على أي إجابة لترى من صوّت لها',
       ],
     }
   };
@@ -468,58 +501,52 @@
     applyLang();
   });
 
-  // How to Play modal
-  document.getElementById('howToPlayBtn').addEventListener('click', openModal);
-  document.getElementById('closeModal').addEventListener('click', closeModal);
-  document.getElementById('howToPlayModal').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('howToPlayModal')) closeModal();
-  });
+  // How to play modal
+  document.getElementById('howToPlayBtn').addEventListener('click', openHowToPlay);
+  document.getElementById('closeHowToPlay').addEventListener('click', () => document.getElementById('howToPlayModal').classList.add('hidden'));
+  document.getElementById('howToPlayModal').addEventListener('click', (e) => { if(e.target===document.getElementById('howToPlayModal')) document.getElementById('howToPlayModal').classList.add('hidden'); });
 
-  function openModal(){
-    const modal = document.getElementById('howToPlayModal');
+  function openHowToPlay(){
     document.getElementById('modalTitle').textContent = T('modalTitle');
     document.getElementById('modalSub').textContent = T('modalSub');
     document.getElementById('examplesTitle').textContent = T('examplesTitle');
     document.getElementById('rulesTitle').textContent = T('rulesTitle');
-
-    const steps = translations[lang].steps;
     const stepsEl = document.getElementById('modalSteps');
     stepsEl.innerHTML = '';
-    steps.forEach((s, i) => {
-      stepsEl.innerHTML += `
-        <div class="how-step">
-          <div class="step-num">${i+1}</div>
-          <div class="step-text"><b>${s[0]}</b> — ${s[1]}</div>
-        </div>`;
+    translations[lang].steps.forEach((s,i) => {
+      stepsEl.innerHTML += `<div class="how-step"><div class="step-num">${i+1}</div><div class="step-text"><b>${s[0]}</b> — ${s[1]}</div></div>`;
     });
-
-    const examples = translations[lang].examples;
-    const exEl = document.getElementById('examplesList');
-    exEl.innerHTML = '';
-    examples.forEach(e => {
-      exEl.innerHTML += `<div class="example-prompt">${e}</div>`;
-    });
-
-    const rules = translations[lang].rules;
-    const rulesEl = document.getElementById('rulesList');
-    rulesEl.innerHTML = '';
-    rules.forEach(r => {
-      rulesEl.innerHTML += `<div class="rule-item">${r}</div>`;
-    });
-
-    modal.classList.remove('hidden');
+    document.getElementById('examplesList').innerHTML = translations[lang].examples.map(e => `<div class="example-prompt">${e}</div>`).join('');
+    document.getElementById('rulesList').innerHTML = translations[lang].rules.map(r => `<div class="rule-item">${r}</div>`).join('');
+    document.getElementById('howToPlayModal').classList.remove('hidden');
   }
 
-  function closeModal(){
-    document.getElementById('howToPlayModal').classList.add('hidden');
+  // Voters modal
+  document.getElementById('closeVoters').addEventListener('click', () => document.getElementById('votersModal').classList.add('hidden'));
+  document.getElementById('votersModal').addEventListener('click', (e) => { if(e.target===document.getElementById('votersModal')) document.getElementById('votersModal').classList.add('hidden'); });
+
+  async function openVotersModal(answerId, answerText){
+    document.getElementById('votersModalTitle').textContent = T('votersTitle');
+    document.getElementById('votersAnswerText').textContent = answerText;
+    document.getElementById('votersList').innerHTML = `<p class="section-sub">${T('loading')}</p>`;
+    document.getElementById('votersModal').classList.remove('hidden');
+    try{
+      const voters = await callApi(`/answers/${answerId}/voters`, 'GET');
+      if (!voters.length){
+        document.getElementById('votersList').innerHTML = `<p class="no-voters">${T('noVoters')}</p>`;
+      } else {
+        document.getElementById('votersList').innerHTML = voters.map(v => `<span class="voter-chip">${escapeHtml(v)}</span>`).join('');
+      }
+    }catch(err){
+      document.getElementById('votersList').innerHTML = `<p class="no-voters">${escapeHtml(err.message)}</p>`;
+    }
   }
 
   const api = (path) => '/api' + path;
 
   function showToast(msg){
     const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.remove('hidden');
+    el.textContent = msg; el.classList.remove('hidden');
     setTimeout(() => el.classList.add('hidden'), 2200);
   }
 
@@ -542,7 +569,6 @@
   // Auth
   document.getElementById('loginTab').addEventListener('click', () => switchAuthMode('login'));
   document.getElementById('registerTab').addEventListener('click', () => switchAuthMode('register'));
-
   function switchAuthMode(mode){
     authMode = mode;
     document.getElementById('loginTab').classList.toggle('active', mode==='login');
@@ -552,8 +578,7 @@
   }
 
   document.getElementById('authForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    setError('authError', null);
+    e.preventDefault(); setError('authError', null);
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
     const btn = document.getElementById('authSubmitBtn');
@@ -582,20 +607,16 @@
     document.getElementById('adminLoginForm').reset();
     setError('adminLoginError', null);
   });
-
   document.getElementById('backToGameBtn').addEventListener('click', () => {
     document.getElementById('adminLoginScreen').classList.add('hidden');
     document.getElementById('authScreen').classList.remove('hidden');
   });
-
   document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    setError('adminLoginError', null);
+    e.preventDefault(); setError('adminLoginError', null);
     const username = document.getElementById('adminUsername').value.trim();
     const password = document.getElementById('adminPassword').value;
     if (username !== ADMIN_USERNAME){ setError('adminLoginError', T('accessDenied')); return; }
-    const btn = document.getElementById('adminLoginBtn');
-    btn.disabled = true;
+    const btn = document.getElementById('adminLoginBtn'); btn.disabled = true;
     try{
       const user = await callApi('/users/login', 'POST', {username, password});
       adminUser = user;
@@ -605,7 +626,6 @@
     }catch(err){ setError('adminLoginError', err.message); }
     finally{ btn.disabled = false; }
   });
-
   document.getElementById('adminLogoutBtn').addEventListener('click', () => {
     adminUser = null;
     document.getElementById('adminScreen').classList.add('hidden');
@@ -628,9 +648,10 @@
         row.className = 'admin-prompt-row';
         const left = document.createElement('div');
         left.style.flex = '1';
+        const createdByText = p.createdBy ? `${T('createdBy')} ${p.createdBy}` : '';
         left.innerHTML = `
           <div class="q">${escapeHtml(p.question)}</div>
-          <div class="meta">${answers.length} ${answers.length===1?T('answer'):T('answers')} &middot; ${T('added')} ${new Date(p.createdAt).toLocaleDateString()}</div>`;
+          <div class="meta">${createdByText} &middot; ${answers.length} ${answers.length===1?T('answer'):T('answers')} &middot; ${T('added')} ${new Date(p.createdAt).toLocaleDateString()}</div>`;
         const rightWrap = document.createElement('div');
         rightWrap.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
         const delPromptBtn = document.createElement('button');
@@ -750,7 +771,7 @@
     const question = input.value.trim();
     if (!question){ setError('promptError', T('typePrompt')); return; }
     try{
-      await callApi('/prompts', 'POST', {question});
+      await callApi('/prompts', 'POST', {question, userId: currentUser.id});
       input.value = ''; showToast(T('roundAdded')); loadPrompts();
     }catch(err){ setError('promptError', err.message); }
   });
@@ -784,12 +805,33 @@
       if (!answers.length){ list.innerHTML = `<div class="empty-state">${T('noAnswersYet')}</div>`; return; }
       list.innerHTML = '';
       answers.forEach(a => {
+        const isOwn = a.userId === currentUser.id;
         const chip = document.createElement('div');
         chip.className = 'answer-chip';
-        chip.innerHTML = `
-          <div><div class="text">${escapeHtml(a.text)}</div><span class="by">by <b>${escapeHtml(a.username)}</b></span></div>
-          <button class="btn btn-coral vote-btn">${T('voteBtn')}</button>`;
-        chip.querySelector('.vote-btn').addEventListener('click', () => castVote(a.id));
+
+        const left = document.createElement('div');
+        left.className = 'answer-chip-left';
+        left.innerHTML = `
+          <div class="text">${escapeHtml(a.text)}</div>
+          <span class="by">by <b>${escapeHtml(a.username)}</b></span>
+          <span class="voters-hint">${T('clickToSeeVoters')}</span>`;
+        left.addEventListener('click', () => openVotersModal(a.id, a.text));
+
+        const right = document.createElement('div');
+        right.className = 'answer-chip-right';
+
+        if (isOwn){
+          right.innerHTML = `<span class="own-tag">${T('ownAnswer')}</span>`;
+        } else {
+          const voteBtn = document.createElement('button');
+          voteBtn.className = 'btn btn-coral btn-sm';
+          voteBtn.textContent = T('voteBtn');
+          voteBtn.addEventListener('click', () => castVote(a.id));
+          right.appendChild(voteBtn);
+        }
+
+        chip.appendChild(left);
+        chip.appendChild(right);
         list.appendChild(chip);
       });
     }catch(err){ list.innerHTML = `<div class="error-msg">${escapeHtml(err.message)}</div>`; }
@@ -822,6 +864,10 @@
     try{
       const results = await callApi(`/prompts/${currentPrompt.id}/results`, 'GET');
       wrap.innerHTML = renderResults(results);
+      // attach voters click to podium cards and extra rows
+      wrap.querySelectorAll('[data-answer-id]').forEach(el => {
+        el.addEventListener('click', () => openVotersModal(el.dataset.answerId, el.dataset.answerText));
+      });
     }catch(err){ wrap.innerHTML = `<div class="error-msg">${escapeHtml(err.message)}</div>`; }
   }
 
@@ -830,8 +876,14 @@
     const top3 = results.slice(0,3); const rest = results.slice(3);
     const slot = (r,rankClass,orderClass) => `
       <div class="podium-slot ${rankClass} ${orderClass}">
-        <div class="podium-card"><div class="who">${escapeHtml(r.username)}</div><div class="ans">${escapeHtml(r.text)}</div></div>
-        <div class="podium-bar"><div class="rank-label">#${r.rank}</div><div class="votes">${r.voteCount} ${r.voteCount===1?T('vote'):T('votes')}</div></div>
+        <div class="podium-card" data-answer-id="${r.id}" data-answer-text="${escapeAttr(r.text)}" title="${T('clickToSeeVoters')}">
+          <div class="who">${escapeHtml(r.username)}</div>
+          <div class="ans">${escapeHtml(r.text)}</div>
+        </div>
+        <div class="podium-bar">
+          <div class="rank-label">#${r.rank}</div>
+          <div class="votes">${r.voteCount} ${r.voteCount===1?T('vote'):T('votes')}</div>
+        </div>
       </div>`;
     let podiumHtml = '<div class="podium">';
     if (top3[0]) podiumHtml += slot(top3[0],'rank-1','order-1');
@@ -841,7 +893,11 @@
     let extraHtml = '';
     if (rest.length){
       extraHtml = '<div class="results-list-extra">'+rest.map(r=>`
-        <div class="extra-row"><span class="place">#${r.rank}</span><span>${escapeHtml(r.username)} — ${escapeHtml(r.text)}</span><span>${r.voteCount} ${r.voteCount===1?T('vote'):T('votes')}</span></div>`).join('')+'</div>';
+        <div class="extra-row" data-answer-id="${r.id}" data-answer-text="${escapeAttr(r.text)}" title="${T('clickToSeeVoters')}">
+          <span class="place">#${r.rank}</span>
+          <span>${escapeHtml(r.username)} — ${escapeHtml(r.text)}</span>
+          <span>${r.voteCount} ${r.voteCount===1?T('vote'):T('votes')}</span>
+        </div>`).join('')+'</div>';
     }
     return `<div class="podium-wrap"><h3 class="podium-title">${T('resultsTitle')}</h3>${podiumHtml}${extraHtml}</div>`;
   }
@@ -849,6 +905,9 @@
   function escapeHtml(str){
     const div = document.createElement('div');
     div.textContent = str ?? ''; return div.innerHTML;
+  }
+  function escapeAttr(str){
+    return (str ?? '').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
   applyLang();

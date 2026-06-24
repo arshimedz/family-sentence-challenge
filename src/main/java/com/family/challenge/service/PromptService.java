@@ -3,8 +3,10 @@ package com.family.challenge.service;
 import com.family.challenge.dto.PromptRequest;
 import com.family.challenge.dto.PromptResponse;
 import com.family.challenge.entity.Prompt;
+import com.family.challenge.entity.User;
 import com.family.challenge.repository.AnswerRepository;
 import com.family.challenge.repository.PromptRepository;
+import com.family.challenge.repository.UserRepository;
 import com.family.challenge.repository.VoteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,11 +27,18 @@ public class PromptService {
     @Autowired
     private VoteRepository voteRepository;
 
+    @Autowired
+    private UserRepository userRepository;
+
     public PromptResponse createPrompt(PromptRequest request) {
         if (request.getQuestion() == null || request.getQuestion().isBlank()) {
             throw new IllegalArgumentException("Question is required");
         }
         Prompt prompt = new Prompt(request.getQuestion());
+        if (request.getUserId() != null) {
+            User user = userRepository.findById(request.getUserId()).orElse(null);
+            prompt.setCreatedBy(user);
+        }
         Prompt saved = promptRepository.save(prompt);
         return toResponse(saved);
     }
@@ -51,6 +60,7 @@ public class PromptService {
     }
 
     private PromptResponse toResponse(Prompt prompt) {
-        return new PromptResponse(prompt.getId(), prompt.getQuestion(), prompt.getCreatedAt());
+        String createdBy = prompt.getCreatedBy() != null ? prompt.getCreatedBy().getUsername() : "unknown";
+        return new PromptResponse(prompt.getId(), prompt.getQuestion(), prompt.getCreatedAt(), createdBy);
     }
 }

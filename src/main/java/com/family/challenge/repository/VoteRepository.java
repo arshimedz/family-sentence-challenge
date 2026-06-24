@@ -2,6 +2,7 @@ package com.family.challenge.repository;
 
 import com.family.challenge.entity.Vote;
 import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
 
 public interface VoteRepository extends JpaRepository<Vote, Long> {
 
@@ -14,4 +15,6 @@ public interface VoteRepository extends JpaRepository<Vote, Long> {
     void deleteByAnswer_Prompt_Id(Long promptId);
 
     void deleteByUserId(Long userId);
+
+    List<Vote> findByAnswerId(Long answerId);
 }

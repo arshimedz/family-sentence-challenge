@@ -38,9 +38,14 @@ public class VoteService {
         Answer answer = answerRepository.findById(request.getAnswerId())
                 .orElseThrow(() -> new IllegalArgumentException("Answer not found"));
 
+        // Rule: cannot vote for your own answer
+        if (answer.getUser().getId().equals(user.getId())) {
+            throw new IllegalArgumentException("You cannot vote for your own answer");
+        }
+
         Long promptId = answer.getPrompt().getId();
 
-        // Rule: one vote per user per prompt (across all answers to that prompt).
+        // Rule: one vote per user per prompt
         if (voteRepository.existsByUserIdAndAnswer_Prompt_Id(user.getId(), promptId)) {
             throw new IllegalArgumentException("You already voted for this prompt");
         }
@@ -62,11 +67,17 @@ public class VoteService {
                 .sorted(Comparator.comparingLong(ResultResponse::getVoteCount).reversed())
                 .collect(Collectors.toList());
 
-        // Assign 1st, 2nd, 3rd... place based on the sorted order.
         for (int i = 0; i < results.size(); i++) {
             results.get(i).setRank(i + 1);
         }
 
         return results;
+    }
+
+    public List<String> getVotersForAnswer(Long answerId) {
+        return voteRepository.findByAnswerId(answerId)
+                .stream()
+                .map(vote -> vote.getUser().getUsername())
+                .collect(Collectors.toList());
     }
 }
