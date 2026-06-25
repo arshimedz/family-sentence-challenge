@@ -10,6 +10,7 @@ import com.family.challenge.repository.UserRepository;
 import com.family.challenge.repository.VoteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
 import java.util.List;
@@ -27,6 +28,7 @@ public class VoteService {
     @Autowired
     private AnswerRepository answerRepository;
 
+    @Transactional
     public void castVote(VoteRequest request) {
         if (request.getUserId() == null || request.getAnswerId() == null) {
             throw new IllegalArgumentException("userId and answerId are required");
@@ -45,9 +47,9 @@ public class VoteService {
 
         Long promptId = answer.getPrompt().getId();
 
-        // Rule: one vote per user per prompt
+        // If user already voted for this prompt, delete the old vote first
         if (voteRepository.existsByUserIdAndAnswer_Prompt_Id(user.getId(), promptId)) {
-            throw new IllegalArgumentException("You already voted for this prompt");
+            voteRepository.deleteByUserIdAndAnswer_Prompt_Id(user.getId(), promptId);
         }
 
         Vote vote = new Vote(user, answer);
