@@ -1,91 +1,32 @@
-# Family Sentence Challenge — MVP
+# Family Game Night
 
-A tiny family game: someone posts a prompt like *"The funniest family member is ______"*,
-everyone submits one answer, then everyone votes for their favorite. Results show 1st, 2nd,
-3rd place by vote count. Answers are **not anonymous** — you always see who wrote what.
+A bilingual, local multiplayer sentence game. A laptop hosts a room and displays the results. Players join from their phones, write answers, and vote. The game runs without accounts or a database.
 
-Built deliberately small: 4 entities (`User`, `Prompt`, `Answer`, `Vote`), no security
-framework, no roles, no extra features.
+## Host a game
 
-## Tech stack
-- Java 17
-- Spring Boot 3 (Web + Data JPA)
-- PostgreSQL
-- Maven
-- Plain HTML/CSS/JS frontend (served by Spring Boot itself — one app, one process)
+Use Java 17 or newer. For the first build, install Maven and connect to the internet so it can download the dependencies.
 
-## Project structure
-```
-family-sentence-challenge/
-├── pom.xml
-├── README.md
-└── src/main/
-    ├── java/com/family/challenge/
-    │   ├── FamilySentenceChallengeApplication.java
-    │   ├── entity/        User, Prompt, Answer, Vote
-    │   ├── repository/    UserRepository, PromptRepository, AnswerRepository, VoteRepository
-    │   ├── dto/           Request/response objects for the REST API
-    │   ├── service/       UserService, PromptService, AnswerService, VoteService
-    │   ├── controller/    UserController, PromptController, AnswerController, VoteController
-    │   └── exception/     GlobalExceptionHandler (clean JSON error messages)
-    └── resources/
-        ├── application.properties
-        └── static/index.html   <- the whole frontend, one file
+```sh
+mvn clean package
+java -jar target/family-sentence-challenge.jar
 ```
 
-## 1. Create the database
-```bash
-psql -U postgres -c "CREATE DATABASE familydb;"
-```
-Tables (`users`, `prompts`, `answers`, `votes`) are created automatically on first run
-because `spring.jpa.hibernate.ddl-auto=update` is set in `application.properties`.
+Open **http://localhost:8080** on the host laptop. Enter an optional room name, pick a bilingual prompt pack and choose one to five rounds. Create the room and leave the laptop awake with the app running. The packaged JAR serves its own scripts, styles and QR codes and can run without internet access.
 
-If your local Postgres uses a different username/password/port, edit
-`src/main/resources/application.properties`:
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/familydb
-spring.datasource.username=postgres
-spring.datasource.password=postgres
-```
+Connect at least two phones to the same Wi-Fi as the laptop. Scan the QR code or type the displayed address into each phone and enter a nickname. If the laptop has multiple network addresses, select the Wi-Fi address in the lobby. The laptop browser at localhost controls the game. To play from the same laptop as well, open the displayed player link in a separate tab.
 
-## 2. Run the app
-```bash
-mvn spring-boot:run
-```
-The app starts on **http://localhost:8080** — open that URL and the game UI loads
-directly (no separate frontend server needed).
+If a phone cannot connect, allow incoming connections to the chosen port on the laptop’s private network and check that the Wi-Fi allows devices to communicate. Guest Wi-Fi may isolate devices. To use a different port, add `--server.port=8090` to the Java command. The join link will use that port automatically.
 
-## 3. Play
-1. Register a couple of accounts (e.g. "sara", "arshed", "omar").
-2. Log in as one of them and add a prompt, e.g. *"The funniest family member is ______"*.
-3. Log out / log back in as different users to submit different answers and cast votes.
-4. Click **View results** on a prompt to see the ranked podium.
+## Play
 
-## API reference
+- The host starts each round with a prompt from the selected pack or enters a custom prompt. Built-in prompts and controls are available in English and Arabic. Players choose their language independently.
+- Players submit one answer each. The host sees the number submitted and can open voting once two answers are in.
+- Answers are shuffled and authors remain hidden during voting. Each player can pick another player's answer and change their choice until the host reveals the result.
+- Each vote earns one point. Ties share the win. The final scoreboard includes a recap of every round.
+- Save a text recap, play again with the same players, or discard the game. Discarding deletes the saved room from this laptop.
 
-| Method | Endpoint                       | Body / Notes                                |
-|--------|--------------------------------|----------------------------------------------|
-| POST   | `/api/users/register`          | `{ "username": "", "password": "" }`         |
-| POST   | `/api/users/login`              | `{ "username": "", "password": "" }`         |
-| POST   | `/api/prompts`                  | `{ "question": "" }`                         |
-| GET    | `/api/prompts`                  | List all prompts, newest first               |
-| POST   | `/api/answers`                  | `{ "userId": 1, "promptId": 1, "text": "" }`  |
-| GET    | `/api/prompts/{id}/answers`     | All answers for a prompt (with author names) |
-| POST   | `/api/votes`                    | `{ "userId": 1, "answerId": 5 }`              |
-| GET    | `/api/prompts/{id}/results`     | Answers ranked by vote count (`rank` field)   |
+## Local storage and recovery
 
-## Design notes / intentional simplifications
-- **No Spring Security / JWT** — login just checks the username/password against the
-  database and returns the user's id and username. The frontend keeps that in memory
-  for the session and sends `userId` along with requests that need it (submitting an
-  answer, voting). This is intentionally minimal, as requested.
-- **No roles** — anything described as "admin creates prompts" is implemented as: any
-  logged-in user can create a prompt via `POST /api/prompts`. There's no separate admin
-  account or permission check.
-- **Passwords are stored as plain text** in the `password` column, matching the exact
-  `User` entity spec (`id`, `username`, `password` — no extra hash/salt fields). Fine for
-  a local family-game MVP; would need hashing before any real-world / public deployment.
-- **One answer per user per prompt** is enforced both in `AnswerService` (a clear error
-  message) and at the database level with a unique constraint on `(user_id, prompt_id)`.
-- **One vote per user per prompt** is enforced in `VoteService` by checking whether the
-  user has already voted on *any* answer belonging to that prompt.
+The host saves one active game in `~/.family-game-night/active.json`. Set `GAME_DIRECTORY` to change that location. Restart the app with the same directory to resume. Phones remember their seat in the same browser at the same address. Use the same network address and port after a restart.
+
+The old PostgreSQL service is no longer used. No database credentials or migration are required. This version starts with a new local game and makes no changes to any previously hosted database.
